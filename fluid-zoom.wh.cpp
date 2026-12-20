@@ -16,55 +16,61 @@
 
 A smooth, system-wide screen magnifier for Windows with touchpad pinch gestures and mouse wheel zoom. It brings macOS zoom capabilities to Windows.
 
-The mod runs in its own background process, not inside Explorer.
+![Fluid Zoom Demo](https://raw.githubusercontent.com/gauravrocks009/Windhawk-Fluid-Zoom/main/images/demo.gif)
+
+## Features
+- System-wide zooming across all Windows applications.
+- Native touchpad pinch gesture support.
+- Mouse wheel zoom support.
+- Hardware-accelerated rendering using the Windows Magnification API.
+- Cursor-centered zoom that follows your mouse.
+- Fully interactive while zoomed (click, type, drag, scroll normally).
 
 ## Controls
 | Action | Shortcut |
 |----------|-----------|
-| Zoom In | Hold Modifier Key + Spread Two Fingers / Mouse Wheel Up |
-| Zoom Out | Hold Modifier Key + Pinch Two Fingers Together / Mouse Wheel Down |
-| Reset Zoom | `Esc` (also `Win + Esc`, as in Windows Magnifier) |
-
-`Esc` resets the zoom and still reaches the focused app as a normal key press.
-
-Horizontal scrolling is never used for zooming, so `Shift + wheel` side-scrolling keeps working when the zoom is off.
+| Zoom In | Hold Modifier Key + Pinch In / Mouse Wheel Up |
+| Zoom Out | Hold Modifier Key + Pinch Out / Mouse Wheel Down |
+| Reset Zoom | `Esc` |
 
 ## Settings Explained
 
 **Modifier Key**
-The keyboard key required to activate the zoom controls: Alt, Shift or Win. Releasing Alt or Win after zooming does not open the Start menu or an app's menu bar.
+The keyboard key required to activate the zoom controls. Options include Alt or Shift.
 
 **Zoom Speed (%)**
-Controls how much the zoom level changes with each pinch gesture or mouse wheel step.
+Controls how much the zoom level changes with each pinch gesture or mouse wheel step. Lower values provide finer control, while higher values zoom faster.
 
 **Max Zoom Level**
 Limits how far the screen can be magnified.
 
 **Responsiveness**
-Controls the animation speed of the zoom transitions.
+Controls the animation speed of the zoom transitions. Lower values (e.g., 5) create longer, more cinematic transitions. Higher values (e.g., 100) shorten the animation duration, making zooming feel instantaneous. 
+*Note: Values near 100 may cause higher CPU usage spikes.*
 
-**Smooth edges**
-Off = sharp pixels, on = smoothed.
+**Smooth Edges**
+Uses Windows' built-in anti-aliasing to smooth jagged edges while zoomed.
+- **0 (Disabled):** Sharper pixels and crisp text. Ideal for coding and reading.
+- **1 (Enabled):** Smoother visuals. Better for images, videos, and presentations.
 
-**Integer zoom only**
-Restricts the zoom to whole-number magnification levels.
+**Integer Zoom Only**
+Restricts the zoom to whole-number magnification levels (e.g., 2x, 3x, 4x) for precise pixel scaling.
 
-**Touchpad pinch zoom**
-Pinch on the touchpad zooms the whole screen.
-- Windows Precision Touchpads (most modern laptops): pinch zooms only while the modifier key is held. "Touchpad scroll support" must also be on. Without the modifier, apps keep their own pinch-to-zoom.
-- Touchpads with a vendor driver that sends Ctrl + wheel: pinch zooms without the modifier too, so pinch-to-zoom inside browsers, Photos, maps or PDF viewers stops working while this is on.
+## Standalone Application
+I have also converted this mod into a standalone application for Windows. It is extremely lightweight and uses less than 50MBs of RAM!
+Here is the link for it: 
+[Fluid-Zoom Standalone](https://github.com/gauravrocks009/Fluid-Zoom/)
 
-Turn it off to give pinch back to apps; the modifier key + wheel still zooms.
+![Fluid Zoom Settings](https://raw.githubusercontent.com/gauravrocks009/Windhawk-Fluid-Zoom/main/images/settings.png)
 
-If pinch misbehaves, enable logging for the mod in Windhawk, hold the modifier and pinch once: lines starting with `[PTP]` show what the touchpad sent.
+## Support the Project
+If you like this mod, please star it on GitHub!
 
-**Touchpad scroll support**
-Precision touchpads deliver two-finger scrolling straight to the window under the cursor, where the mod cannot see it. With this on, a nearly invisible window covers the screen while the modifier key is held so that modifier + two-finger scroll can zoom. Clicks on it are passed through to the app underneath, but hover effects and tooltips pause and modifier + drag gestures in other apps may not work while the key is held. Mouse-only users can turn it off.
+If you experience any issues, please open a ticket here: [GitHub Issues](https://github.com/gauravrocks009/Windhawk-Fluid-Zoom/issues)
 
-## Known limitations
-- The fullscreen zoom is the same system state the built-in Windows Magnifier uses. Don't run both at once; they will fight over the zoom level.
-- Keys pressed in elevated (administrator) windows are not seen by the mod.
+Check out other amazing projects: [gauravrocks009 on GitHub](https://github.com/gauravrocks009)
 */
+
 // ==/WindhawkModReadme==
 
 // ==WindhawkModSettings==
